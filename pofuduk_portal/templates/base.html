@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Pofuduk Yatak Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body style="background-color: {{ session.get('theme', 'white') }} !important; transition: 0.3s;">
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#0A1437;">
+  <div class="container-fluid">
+    
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='pofuduk_logo_big.png') }}"
+           alt="Pofuduk Yatak"
+           style="height:40px; margin-right:10px;">
+    </a>
+
+    <!-- Sağ taraf -->
+    <div class="d-flex align-items-center ms-auto">
+
+      {% if session.get('role') == 'company' %}
+        <span class="navbar-text text-white me-3">
+          {{ session.get('company_name') }} (Firma)
+        </span>
+
+        <!-- Firma Ayarları -->
+        <a href="{{ url_for('settings') }}" class="btn btn-outline-light btn-sm me-2">
+          Ayarlar
+        </a>
+
+        <!-- Çıkış -->
+        <a href="{{ url_for('logout') }}" class="btn btn-warning btn-sm">
+          Çıkış
+        </a>
+
+      {% elif session.get('role') == 'admin' %}
+        <span class="navbar-text text-warning me-3">Yönetici Paneli</span>
+
+        <a href="{{ url_for('logout') }}" class="btn btn-warning btn-sm">
+          Çıkış
+        </a>
+
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm">
+          Giriş
+        </a>
+      {% endif %}
+
+    </div>
+  </div>
+</nav>
+
+<div class="container mb-5 mt-4">
+
+  <!-- Bildirim Kutuları -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

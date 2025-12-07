@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3 class="mb-3 fw-bold">Yeni Firma Ekle</h3>
+
+<form method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label class="form-label">Firma Adı</label>
+        <input type="text" name="name" class="form-control" required placeholder="Örn: Bossleep">
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Kullanıcı Adı</label>
+        <input type="text" name="username" class="form-control" required placeholder="Örn: bossleep">
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Şifre</label>
+        <input type="text" name="password" class="form-control" required placeholder="Örn: Boss2025!">
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required placeholder="firma@mail.com">
+    </div>
+
+    <div class="col-12 d-flex gap-2 mt-3">
+        <button class="btn btn-success">Kaydet</button>
+        <a href="{{ url_for('admin_panel') }}" class="btn btn-secondary">Geri</a>
+    </div>
+
+</form>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+  <div class="d-flex align-items-center mb-4">
+    <div class="me-3">
+      <div class="rounded-circle bg-dark d-flex align-items-center justify-content-center"
+           style="width:48px; height:48px;">
+        <span class="text-warning fw-bold">{{ company.name[0].upper() }}</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="mb-0">{{ company.name }}</h3>
+      <small class="text-muted">Firma sipariş paneli</small>
+    </div>
+
+    <div class="ms-auto">
+      <a href="{{ url_for('new_order') }}" class="btn btn-primary">+ Yeni Sipariş Gir</a>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-white">
+      <h5 class="mb-0">Son Siparişler</h5>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Tarih</th>
+            <th>Termin</th>
+            <th>Ürünler</th>
+            <th>Durum</th>
+            <th>Not</th>
+          </tr>
+        </thead>
+
+        <tbody>
+        {% if orders %}
+          {% for order in orders %}
+          <tr>
+            <td>{{ order.order_date.strftime("%d.%m.%Y") }}</td>
+
+            <td>
+              {% if order.termin_date %}
+                {{ order.termin_date.strftime("%d.%m.%Y") }}
+              {% else %}
+                -
+              {% endif %}
+            </td>
+
+            <td>
+              {% for item in order.items %}
+              <div>
+                <b>{{ item.product_type }}</b> –
+                {{ item.model_name }} –
+                {{ item.size }} –
+                <b>{{ item.quantity }} adet</b>
+              </div>
+              {% endfor %}
+            </td>
+
+            <td>
+              {% set status_class =
+                'bg-danger' if order.status == 'Bekleme aşamasında' else
+                'bg-warning text-dark' if order.status == 'Üretim aşamasında' else
+                'bg-success'
+              %}
+              <span class="badge {{ status_class }}">{{ order.status }}</span>
+            </td>
+
+            <!-- NOT BURADA DOĞRU -->
+            <td>{{ order.notes or "-" }}</td>
+
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="5" class="text-center text-muted py-4">
+              Bu firmaya ait sipariş yok.
+            </td>
+          </tr>
+        {% endif %}
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

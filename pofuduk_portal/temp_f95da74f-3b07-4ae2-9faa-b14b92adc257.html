@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Üretim Sipariş Formu</title>
+    <style>
+        @page {
+            size: A5 portrait;
+            margin: 10mm;
+        }
+
+        body {
+            font-family: DejaVu Sans, Arial, sans-serif;
+            font-size: 11px;
+            color: #111;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        .header-bar {
+            background: #0A1437;
+            color: #fff;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 4mm;
+        }
+
+        .company-name {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6mm;
+        }
+
+        .section {
+            margin-bottom: 5mm;
+        }
+
+        .section-title {
+            background: #0A1437;
+            color: #fff;
+            padding: 3px 6px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .section-box {
+            border: 1px solid #000;
+            border-top: none;
+            padding: 4px 8px 6px 8px;
+        }
+
+        .section-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .section-table td.label {
+            width: 35%;
+            font-weight: bold;
+        }
+
+        .section-table td.value {
+            width: 65%;
+        }
+
+        .adet-value {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        .note-box {
+            border: 1px solid #000;
+            border-top: none;
+            padding: 6px 8px;
+            min-height: 35mm; /* not alanı yüksekliği */
+            box-sizing: border-box;
+        }
+
+        .note-text {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- ÜST BAŞLIK -->
+    <div class="header-bar">ÜRETİM SİPARİŞ FORMU</div>
+    <div class="company-name">LÜKSEV</div>
+
+    <!-- SİPARİŞ BİLGİLERİ -->
+    <div class="section">
+        <div class="section-title">SİPARİŞ BİLGİLERİ</div>
+        <div class="section-box">
+            <table class="section-table">
+                <tr>
+                    <td class="label">Sipariş ID:</td>
+                    <td class="value">1</td>
+                </tr>
+                <tr>
+                    <td class="label">Firma:</td>
+                    <td class="value">Lüksev</td>
+                </tr>
+                <tr>
+                    <td class="label">Çalışan:</td>
+                    <td class="value">Ömercan Kaynar</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- TARİHLER -->
+    <div class="section">
+        <div class="section-title">TARİHLER</div>
+        <div class="section-box">
+            <table class="section-table">
+                <tr>
+                    <td class="label">Sipariş Tarihi:</td>
+                    <td class="value">28.11.2025</td>
+                </tr>
+                <tr>
+                    <td class="label">Termin Tarihi:</td>
+                    <td class="value">13.12.2025</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- ÜRÜN BİLGİLERİ -->
+    <div class="section">
+        <div class="section-title">ÜRÜN BİLGİLERİ</div>
+        <div class="section-box">
+            <table class="section-table">
+                <tr>
+                    <td class="label">Ürün Tipi:</td>
+                    <td class="value">Set</td>
+                </tr>
+                <tr>
+                    <td class="label">Model:</td>
+                    <td class="value">TWINBED</td>
+                </tr>
+                <tr>
+                    <td class="label">Ölçü:</td>
+                    <td class="value">160*200</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- ADET -->
+    <div class="section">
+        <div class="section-title">ADET</div>
+        <div class="section-box">
+            <div class="adet-value">3</div>
+        </div>
+    </div>
+
+    <!-- NOT / AÇIKLAMA -->
+    <div class="section">
+        <div class="section-title">NOT / AÇIKLAMA</div>
+        <div class="note-box">
+            <div class="note-text">acil şekilde hazırlatır mısınız</div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-3">Yeni Sipariş Oluştur</h3>
+
+<form method="post">
+
+  <!-- ÜST BİLGİLER -->
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Sipariş Tarihi</label>
+      <input type="text" class="form-control" value="{{ today }}" readonly>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Termin Tarihi</label>
+      <input type="text" class="form-control" value="{{ termin }}" readonly>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Siparişi Oluşturan Çalışan</label>
+      <input type="text" name="employee_name" class="form-control" placeholder="İsteğe bağlı">
+    </div>
+  </div>
+
+  <!-- NOT ALANI (EN ÖNEMLİ KISIM) -->
+  <div class="mb-3">
+    <label class="form-label">Not / Açıklama</label>
+    <textarea
+      name="notes"
+      class="form-control"
+      rows="3"
+      placeholder="Üretime iletilmesini istediğiniz notları buraya yazın"></textarea>
+  </div>
+
+  <hr>
+
+  <h5 class="mb-2">Ürünler</h5>
+
+  <div id="items-container"></div>
+
+  <button type="button" class="btn btn-outline-primary mt-2" onclick="addItem()">
+    + Ürün Ekle
+  </button>
+
+  <hr>
+
+  <button type="submit" class="btn btn-success">Siparişi Kaydet</button>
+
+</form>
+
+<script>
+let index = 0;
+
+function addItem() {
+  const container = document.getElementById("items-container");
+
+  const html = `
+    <div class="card p-3 mb-2" id="item_${index}">
+      <div class="row g-2">
+
+        <!-- Ürün Tipi -->
+        <div class="col-md-3">
+          <label class="form-label">Ürün Tipi</label>
+          <select name="product_type_${index}" class="form-select" required>
+            <option value="Yatak">Yatak</option>
+            <option value="Baza">Baza</option>
+            <option value="Başlık">Başlık</option>
+            <option value="Set">Set</option>
+          </select>
+        </div>
+
+        <!-- Model -->
+        <div class="col-md-3">
+          <label class="form-label">Model</label>
+          <select name="model_name_${index}" class="form-select" required>
+            {% for m in model_list %}
+            <option value="{{ m }}">{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Ölçü -->
+        <div class="col-md-2">
+          <label class="form-label">Ölçü</label>
+          <select name="size_${index}" class="form-select" required>
+            {% for s in size_list %}
+            <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Kumaş -->
+        <div class="col-md-2">
+          <label class="form-label">Kumaş Rengi</label>
+          <select name="fabric_color_${index}" class="form-select" required>
+            <option value="CALVE 01">CALVE 01</option>
+            <option value="SETRA 12">SETRA 12</option>
+            <option value="VERA 62">VERA 62</option>
+            <option value="VERA 72">VERA 72</option>
+            <option value="VERA 91">VERA 91</option>
+            <option value="PATI 50">PATI 50</option>
+            <option value="PATI 53">PATI 53</option>
+            <option value="PATI 58">PATI 58</option>
+          </select>
+        </div>
+
+        <!-- Adet -->
+        <div class="col-md-2">
+          <label class="form-label">Adet</label>
+          <input
+            type="number"
+            name="quantity_${index}"
+            class="form-control"
+            min="1"
+            step="1"
+            value="1"
+            required>
+        </div>
+
+      </div>
+
+      <button type="button"
+              class="btn btn-sm btn-danger mt-2"
+              onclick="document.getElementById('item_${index}').remove()">
+        Sil
+      </button>
+    </div>
+  `;
+
+  container.insertAdjacentHTML("beforeend", html);
+  index++;
+}
+</script>
+
+{% endblock %}

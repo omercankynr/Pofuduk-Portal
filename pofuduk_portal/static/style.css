@@ -1,0 +1,43 @@
+body {
+  font-size: 14px;
+}
+
+table td, table th {
+  vertical-align: middle;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+input, select, textarea {
+  border-radius: 6px !important;
+}
+.card {
+    border-radius: 16px !important;
+}
+
+.btn-primary {
+    background-color: #004aad !important;
+}
+
+body {
+    background-color: #f5f6fa !important;
+}
+.table-hover tbody tr:hover {
+    background-color: #f7f9fc !important;
+}
+
+.card {
+    border-radius: 16px !important;
+}
+
+.badge {
+    font-size: 0.9rem !important;
+}
+
+

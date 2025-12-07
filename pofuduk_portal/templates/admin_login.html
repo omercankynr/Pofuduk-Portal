@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-4">
+
+    <div class="card shadow-sm p-4" style="border-radius: 14px;">
+
+      <div class="text-center mb-3">
+        <img src="{{ url_for('static', filename='pofuduk_logo_big.png') }}" 
+             alt="Pofuduk Yatak Logo" 
+             style="width: 200px;">
+      </div>
+
+      <h4 class="text-center mb-3 fw-bold">Yönetici Paneli Girişi</h4>
+
+      <p class="text-muted text-center" style="font-size: 0.9rem;">
+        Bu alan yalnızca yönetici kullanıcılar içindir.
+      </p>
+
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Kullanıcı Adı</label>
+          <input type="text" name="username" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">Şifre</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+
+        <button class="btn btn-dark w-100">Giriş Yap</button>
+      </form>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

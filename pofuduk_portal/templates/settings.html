@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="card shadow p-4" style="max-width: 450px; width:100%">
+
+    <h4 class="text-center mb-3 fw-bold">Ayarlar</h4>
+
+    <!-- Email Güncelle -->
+    <form method="POST" action="{{ url_for('update_email') }}">
+      <label class="form-label fw-bold">E-mail Adresi</label>
+      <input 
+        type="email" 
+        name="email" 
+        class="form-control"
+        value="{{ current_email }}"
+        required
+      >
+      <button class="btn btn-primary w-100 mt-2">E-mail Güncelle</button>
+    </form>
+
+    <hr>
+
+    <!-- Şifre Değiştir -->
+    <form method="POST" action="{{ url_for('change_password') }}">
+      <label class="form-label fw-bold">Mevcut Şifre</label>
+      <input type="password" name="old_password" class="form-control" required>
+
+      <label class="form-label fw-bold mt-3">Yeni Şifre</label>
+      <input type="password" name="new_password" class="form-control" required>
+
+      <label class="form-label fw-bold mt-3">Yeni Şifre (Tekrar)</label>
+      <input type="password" name="new_password2" class="form-control" required>
+
+      <button class="btn btn-dark w-100 mt-3">Şifreyi Değiştir</button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}
